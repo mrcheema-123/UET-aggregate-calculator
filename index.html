@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aggregate Calculator | Abdullah Cheema</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        :root {
+            --main-blue: #003366;
+            --accent-gold: #FFD700;
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 650px;
+            width: 100%;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            border-top: 8px solid var(--main-blue);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: var(--main-blue);
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            color: #666;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #444;
+            font-size: 14px;
+        }
+
+        .tex-box {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            box-sizing: border-box;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .tex-box:focus {
+            border-color: var(--main-blue);
+            outline: none;
+            box-shadow: 0 0 8px rgba(0,51,102,0.2);
+        }
+
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn {
+            background: var(--main-blue);
+            color: white;
+            padding: 15px;
+            border: none;
+            width: 100%;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #002244;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            border-left: 5px solid var(--main-blue);
+        }
+
+        #lblResult, #lblNonEcatResult {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--main-blue);
+            margin: 5px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+        }
+
+        .insta-btn {
+            display: inline-block;
+            background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+            color: white;
+            padding: 8px 20px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        .hidden { display: none; }
+
+        @media (max-width: 500px) {
+            .input-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Abdullah Cheema</h1>
+        <p>Premium Aggregate Calculator</p>
+    </div>
+
+    <label for="ddlProgram">Choose Your Qualification</label>
+    <select id="ddlProgram" class="tex-box" onchange="toggleFields()">
+        <option value="">-- Select --</option>
+        <option value="1">FSC-Intermediate</option>
+        <option value="2">A-Level</option>
+        <option value="3">DAE</option>
+    </select>
+
+    <div id="fscFields" class="hidden">
+        <div class="input-grid">
+            <div>
+                <label>Matric Obtained</label>
+                <input type="number" id="txtMatric" class="tex-box">
+            </div>
+            <div>
+                <label>Matric Total</label>
+                <input type="number" id="txtMatricTotal" class="tex-box">
+            </div>
+        </div>
+        <div class="input-grid">
+            <div>
+                <label>Inter Part-1 Obtained</label>
+                <input type="number" id="txtInter" class="tex-box">
+            </div>
+            <div>
+                <label>Inter Part-1 Total</label>
+                <input type="number" id="txtInterTotal" class="tex-box">
+            </div>
+        </div>
+        <label>Test Marks (out of 400)</label>
+        <input type="number" id="txtTest" class="tex-box">
+    </div>
+
+    <div id="alevelFields" class="hidden">
+        <div class="input-grid">
+            <div>
+                <label>O-Level Obtained</label>
+                <input type="number" id="txtOLevel" class="tex-box">
+            </div>
+            <div>
+                <label>O-Level Total</label>
+                <input type="number" id="txtOLevelTotal" class="tex-box">
+            </div>
+        </div>
+        <label>ECAT Marks (out of 400)</label>
+        <input type="number" id="txtECAT_A" class="tex-box">
+    </div>
+
+    <div id="daeFields" class="hidden">
+        <div class="input-grid">
+            <div>
+                <label>DAE Year 1 Obtained</label>
+                <input type="number" id="txtDAE1" class="tex-box">
+            </div>
+            <div>
+                <label>DAE Year 1 Total</label>
+                <input type="number" id="txtDAE1Total" class="tex-box">
+            </div>
+        </div>
+        <div class="input-grid">
+            <div>
+                <label>DAE Year 2 Obtained</label>
+                <input type="number" id="txtDAE2" class="tex-box">
+            </div>
+            <div>
+                <label>DAE Year 2 Total</label>
+                <input type="number" id="txtDAE2Total" class="tex-box">
+            </div>
+        </div>
+        <label>ECAT Marks (out of 400)</label>
+        <input type="number" id="txtECAT_DAE" class="tex-box">
+    </div>
+
+    <input type="button" value="Calculate Aggregate" onclick="calculate()" id="btnCalculate" class="btn">
+
+    <div class="result-box">
+        <div id="lblResult">Result will appear here</div>
+        <div id="lblNonEcatResult"></div>
+    </div>
+
+    <div class="footer">
+        <strong>Developed by Abdullah Cheema</strong><br>
+        <a href="https://www.instagram.com/itx_cheema_47" class="insta-btn" target="_blank">
+            Instagram: itx_cheema_47
+        </a>
+    </div>
+</div>
+
+<script>
+    function toggleFields() {
+        const val = document.getElementById('ddlProgram').value;
+        document.getElementById('fscFields').classList.add('hidden');
+        document.getElementById('alevelFields').classList.add('hidden');
+        document.getElementById('daeFields').classList.add('hidden');
+
+        if(val === "1") document.getElementById('fscFields').classList.remove('hidden');
+        if(val === "2") document.getElementById('alevelFields').classList.remove('hidden');
+        if(val === "3") document.getElementById('daeFields').classList.remove('hidden');
+    }
+
+    function calculate() {
+        const program = document.getElementById('ddlProgram').value;
+        let res = 0, nonEcat = 0;
+
+        if (program === "1") {
+            let m = parseFloat(document.getElementById('txtMatric').value) || 0;
+            let mt = parseFloat(document.getElementById('txtMatricTotal').value) || 1;
+            let i = parseFloat(document.getElementById('txtInter').value) || 0;
+            let it = parseFloat(document.getElementById('txtInterTotal').value) || 1;
+            let t = parseFloat(document.getElementById('txtTest').value) || 0;
+            
+            res = ((m/mt)*17) + ((i/it)*50) + ((t/400)*33);
+            nonEcat = ((m/mt)*25) + ((i/it)*75);
+        } 
+        else if (program === "2") {
+            let o = parseFloat(document.getElementById('txtOLevel').value) || 0;
+            let ot = parseFloat(document.getElementById('txtOLevelTotal').value) || 1;
+            let e = parseFloat(document.getElementById('txtECAT_A').value) || 0;
+            
+            res = (e/400*33) + (o/ot*67);
+            nonEcat = (o/ot*100);
+        }
+        else if (program === "3") {
+            let y1 = parseFloat(document.getElementById('txtDAE1').value) || 0;
+            let y1t = parseFloat(document.getElementById('txtDAE1Total').value) || 0;
+            let y2 = parseFloat(document.getElementById('txtDAE2').value) || 0;
+            let y2t = parseFloat(document.getElementById('txtDAE2Total').value) || 0;
+            let e = parseFloat(document.getElementById('txtECAT_DAE').value) || 0;
+            
+            let totalMarks = y1t + y2t;
+            if(totalMarks > 0) {
+                res = (e/400*33) + ((y1+y2)/totalMarks)*67;
+                nonEcat = ((y1+y2)/totalMarks)*100;
+            }
+        }
+
+        document.getElementById('lblResult').innerText = "Aggregate (ECAT): " + res.toFixed(2) + "%";
+        document.getElementById('lblNonEcatResult').innerText = "Aggregate (Non-Ecat): " + nonEcat.toFixed(2) + "%";
+    }
+</script>
+
+</body>
+</html>
